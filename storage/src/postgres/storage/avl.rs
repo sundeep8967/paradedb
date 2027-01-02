@@ -51,7 +51,7 @@ fn meta_set_height(meta: &mut u8, h: u8) {
     *meta = (*meta & 0x80) | (h & 0x7F);
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Default, Debug, Clone, Copy)]
 #[repr(C)]
 pub struct Slot<K: Copy, V: Copy, T: Copy = ()> {
     left: Option<NzIdx>,  // 2 bytes (None = 0)
@@ -95,19 +95,6 @@ impl<K: Copy, V: Copy, T: Copy> Slot<K, V, T> {
     #[inline]
     fn set_r(&mut self, i: Option<usize>) {
         self.right = i.and_then(ix_some);
-    }
-}
-
-impl<K: Copy + Default, V: Copy + Default, T: Copy + Default> Default for Slot<K, V, T> {
-    fn default() -> Self {
-        Self {
-            key: K::default(),
-            val: V::default(),
-            tag: T::default(),
-            left: None,
-            right: None,
-            meta: 0, // used=false, height=0
-        }
     }
 }
 
